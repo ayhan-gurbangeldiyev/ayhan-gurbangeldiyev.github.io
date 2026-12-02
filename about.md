@@ -10,7 +10,7 @@ seo:
 
 I’m an AI engineer working on AI agents, retrieval systems, and production software. My work spans model training, APIs, deployment, evaluation, and human review.
 
-GitHub Blog is a place to think carefully about the systems around the model: the architecture, the tools, the evidence, and the failure modes. The central question is simple: **what makes an AI system worth trusting in practice?**
+Engineering Notes is a place to think carefully about the systems around the model: the architecture, the tools, the evidence, and the failure modes. The central question is simple: **what makes an AI system worth trusting in practice?**
 
 ## What you’ll find here
 

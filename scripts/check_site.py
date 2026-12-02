@@ -111,10 +111,10 @@ def main():
     home_file = root / 'index.html'
     if home_file in documents:
         home = documents[home_file]
-        check(''.join(home.titles).strip() == 'Ayhan Gurbangeldiyev | GitHub Blog', 'Homepage title mismatch')
-        check(bool(home.find('meta', property='og:site_name', content='Ayhan Gurbangeldiyev')), 'Preferred site name missing')
+        check(''.join(home.titles).strip() == 'Engineering Notes by Ayhan Gurbangeldiyev', 'Homepage title mismatch')
+        check(bool(home.find('meta', property='og:site_name', content='Engineering Notes by Ayhan Gurbangeldiyev')), 'Preferred site name missing')
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', home_file.read_text(), re.S)
-        check(len(blocks) == 1 and json.loads(blocks[0]).get('name') == 'Ayhan Gurbangeldiyev', 'WebSite preferred name mismatch')
+        check(len(blocks) == 1 and json.loads(blocks[0]).get('name') == 'Engineering Notes by Ayhan Gurbangeldiyev', 'WebSite preferred name mismatch')
     check(bool(documents), 'No generated HTML found')
     check(len(titles) == len(set(titles)), 'Page titles are not unique')
     reference_count = 0
@@ -147,13 +147,13 @@ def main():
             data = json.loads(block)
             check(data.get('@type') in ('Article', 'BlogPosting'), 'Incorrect Article structured data type')
             check(data.get('author', {}).get('name') == 'Ayhan Gurbangeldiyev', 'Article schema author missing')
-            check(data.get('author', {}).get('url') == origin + '/about/', 'Article schema author profile missing')
+            check(data.get('author', {}).get('url') == 'https://ayhangurbangeldiyev.com/', 'Article schema author profile missing')
             check(data.get('datePublished') == '2026-09-05T13:50:00+03:00', 'Article schema date changed')
 
     ns = {'a': 'http://www.w3.org/2005/Atom'}
     feed = ET.parse(root / 'feed.xml').getroot()
     check(feed.tag == '{http://www.w3.org/2005/Atom}feed', 'Feed is not Atom')
-    check(feed.findtext('a:title', '', ns) == 'Ayhan Gurbangeldiyev | GitHub Blog', 'Feed title incorrect')
+    check(feed.findtext('a:title', '', ns) == 'Engineering Notes by Ayhan Gurbangeldiyev', 'Feed title incorrect')
     entries = feed.findall('a:entry', ns)
     check(bool(entries), 'Feed has no entries')
     entry_ids = [entry.findtext('a:id', '', ns) for entry in entries]

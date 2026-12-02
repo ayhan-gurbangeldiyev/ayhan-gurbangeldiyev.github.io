@@ -1,8 +1,8 @@
-title: Ayhan Gurbangeldiyev
-tagline: GitHub Blog
-short_title: GitHub Blog
+title: "Engineering Notes by Ayhan Gurbangeldiyev"
+tagline: Engineering Notes
+short_title: Engineering Notes
 author: Ayhan Gurbangeldiyev
-description: "Ayhan Gurbangeldiyev’s GitHub Blog on AI agents, retrieval, evaluation, and the engineering decisions behind reliable AI systems."
+description: "Engineering Notes by Ayhan Gurbangeldiyev on AI agents, retrieval, evaluation, and the engineering decisions behind reliable AI systems."
 url: "https://ayhan-gurbangeldiyev.github.io"
 baseurl: ""
 lang: en
@@ -45,7 +45,7 @@ defaults:
         path: /assets/images/engineering-notes-social.png
         width: 1200
         height: 630
-        alt: "GitHub Blog by Ayhan Gurbangeldiyev. Field notes on building reliable AI systems."
+        alt: "Engineering Notes by Ayhan Gurbangeldiyev. Field notes on building reliable AI systems."
   - scope:
       path: ""
       type: posts

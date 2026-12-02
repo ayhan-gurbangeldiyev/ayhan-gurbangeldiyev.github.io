@@ -1,4 +1,4 @@
-# GitHub Blog
+# Engineering Notes
 
 Independent technical writing by Ayhan Gurbangeldiyev on reliable and observable AI systems in practice.
 
