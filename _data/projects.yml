@@ -28,6 +28,7 @@
   name: Predictive maintenance
   summary: A model that predicts machine failure, and the pipeline that notices when it stops being right.
   role: Term project. ROC-AUC falls from 0.95 to 0.74 as simulated drift grows, which is the signal to retrain.
+  live: /predictive-maintenance/
   code: https://github.com/ayhan-gurbangeldiyev/mlflow-predictive-maintenance
   flow:
     - {label: Train, note: compare three models, brand: scikitlearn}
@@ -40,6 +41,7 @@
   name: ParkinsonAI
   summary: A screening prototype that takes a PyTorch model out of the notebook and into a usable app.
   role: Team of four. Jury Special Award among 128 teams. Educational, not clinically validated.
+  live: /parkinsonai/
   more: https://ayhangurbangeldiyev.com/work/parkinsonai
   more_label: Case study
   flow:

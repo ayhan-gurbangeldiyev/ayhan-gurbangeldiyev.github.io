@@ -12,7 +12,7 @@ from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 # Standalone project pages keep their own header and have no feed.
-LIVE_PAGES = ('clinicalbridge', 'virtuai')
+LIVE_PAGES = ('clinicalbridge', 'virtuai', 'predictive-maintenance', 'parkinsonai')
 
 
 class Document(HTMLParser):
@@ -94,8 +94,8 @@ def main():
             check(header_links is not None, f'{rel}: missing author/contact links')
             if header_links:
                 links_doc = Document(header_links.group(1))
-                check(len(links_doc.find('a')) == 5, f'{rel}: incorrect author/contact links')
-                check(len(links_doc.find('svg', **{'aria-hidden': 'true'})) == 5, f'{rel}: missing decorative link icons')
+                check(len(links_doc.find('a')) == 8, f'{rel}: incorrect author/contact links')
+                check(len(links_doc.find('svg', **{'aria-hidden': 'true'})) == 8, f'{rel}: missing decorative link icons')
         check(bool(doc.find('link', rel='icon', type='image/png', sizes='96x96')), f'{rel}: missing PNG favicon')
         descriptions = doc.find('meta', name='description')
         check(len(descriptions) == 1 and bool(descriptions[0].get('content')), f'{rel}: invalid description')
