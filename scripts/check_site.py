@@ -200,7 +200,7 @@ def main():
 
     sitemap = ET.parse(root / 'sitemap.xml').getroot()
     sitemap_urls = [e.text for e in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    for route in ('/', '/writing/', '/topics/', '/about/', '/follow/', post_route):
+    for route in ('/', '/writing/', '/topics/', '/about/', '/follow/', '/things-that-broke/', post_route):
         check(origin + base + route in sitemap_urls, f'Sitemap missing {route}')
     for url in sitemap_urls:
         check(url.startswith(origin + base + '/'), 'Sitemap has incorrect origin')

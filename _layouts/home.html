@@ -34,7 +34,7 @@ layout: default
 
 <section class="nb-notes shell" aria-labelledby="notes-title">
   <h2 id="notes-title">Engineering notes</h2>
-  <ul>{% for post in site.posts limit: 6 %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><p>{{ post.excerpt | strip_html | escape }}</p></li>{% endfor %}</ul>
+  <ul><li><a href="{{ '/things-that-broke/' | relative_url }}">Things that broke</a><p>Eight failures from these projects, with the cause, the fix and the source.</p></li>{% for post in site.posts limit: 6 %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><p>{{ post.excerpt | strip_html | escape }}</p></li>{% endfor %}</ul>
 </section>
 
 <section class="nb-end shell" aria-labelledby="author-title">

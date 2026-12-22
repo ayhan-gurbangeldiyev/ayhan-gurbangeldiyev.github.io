@@ -2,6 +2,7 @@
   <a class="home-link wordmark" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}><img src="{{ '/assets/images/ayhan-gurbangeldiyev.webp' | relative_url }}" alt="" width="36" height="36"><span class="wordmark-name">{{ site.author | escape }}</span></a>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="{{ '/#systems' | relative_url }}">Projects</a>
+    <a href="{{ '/things-that-broke/' | relative_url }}"{% if page.url == '/things-that-broke/' %} aria-current="page"{% endif %}>Failures</a>
     <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
     <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
   </nav>

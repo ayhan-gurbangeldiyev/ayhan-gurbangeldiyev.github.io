@@ -1,0 +1,77 @@
+---
+layout: default
+title: Things that broke
+permalink: /things-that-broke/
+description: "Eight failures from real AI projects, with the cause, the fix and the source: LLM agents, RAG, drift and guardrails."
+seo:
+  type: CollectionPage
+---
+{% assign cb = "https://github.com/ayhan-gurbangeldiyev/clinicalbridge/blob/main/portfolio/failure_analysis.md" %}
+<div class="shell broke">
+  <header>
+    <h1>Things that broke</h1>
+    <p>Eight failures from projects I have worked on. Each one has the cause, what changed and a link to the evidence. One has no fix yet, and one fix is still under review.</p>
+  </header>
+
+  <section aria-labelledby="b-agents">
+    <h2 id="b-agents">Agents that trusted too much</h2>
+    <article id="copied-label">
+      <h3>The agent copied the answer from its input</h3>
+      <p>An alert arrived with the device’s own label, URGENT. Our triage agent repeated it. The case was a harmless glucose spike, so it raised a false alarm.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>The prompt never said the label was only the device’s opinion.</dd></div><div class="b"><dt>Change</dt><dd>The prompt now tells the agent to judge urgency again. It can move the label up or down. Triage went from 4 of 5 cases to 5 of 5.</dd></div></dl>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-001</a></p>
+    </article>
+    <article id="self-report">
+      <h3>It believed what the patient said</h3>
+      <p>A simulated patient said he took every dose. His lab results showed too little of the drug. The brief repeated his claim with high confidence.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>No rule said what to do when two sources disagree.</dd></div><div class="b"><dt>Change</dt><dd>The brief must now show both sides, flag the conflict and ask a clinician to look into it.</dd></div></dl>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-003</a></p>
+    </article>
+    <article id="empty-record">
+      <h3>It was 70% sure about an empty record</h3>
+      <p>A transfer patient had a diagnosis on file and nothing else. The retrieval agent gave itself a confidence of 0.7. It also wrote “no known allergies” without a source.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>We asked for a score from 0 to 1 and never said what the numbers mean.</dd></div><div class="b"><dt>Change</dt><dd>We defined each range and added a worked example of a sparse record. Confidence fell to about 0.2, with the missing data listed.</dd></div></dl>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-002</a></p>
+    </article>
+  </section>
+
+  <section aria-labelledby="b-see">
+    <h2 id="b-see">Problems a better prompt could not fix</h2>
+    <article id="one-reading">
+      <h3>One number cannot show a trend</h3>
+      <p>A simulated heart patient was only 1.7 kg above her limit, so the agent called it routine. She had been gaining weight for two weeks.</p>
+      <figure class="sheet">{% include draw/shapes.html %}<figcaption>Simulated readings from <a href="https://github.com/ayhan-gurbangeldiyev/clinicalbridge/tree/main/data/rpm"><code>data/rpm</code></a>, 14 days each</figcaption></figure>
+      <dl><div class="r"><dt>Cause</dt><dd>We had only shown the agent the last reading.</dd></div><div class="b"><dt>Change</dt><dd>A new tool summarises the recent readings, and a steady climb now counts as urgent. Triage on a small model went from 80% to 100% of five cases.</dd></div></dl>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-004</a></p>
+    </article>
+    <article id="more-detail">
+      <h3>Asking for more detail made it worse</h3>
+      <p>Clinical accuracy sat just under our 90% target. We told the agent to include every exact value and carry every flag. The score fell from 85% to 83%, and one brief failed its schema.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>The new rule made the model invent a flag type that the schema did not allow.</dd></div><div class="b"><dt>Change</dt><dd>We took it out. The final score is about 89%, scored by a model, and still below the target.</dd></div></dl>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-005</a></p>
+    </article>
+  </section>
+
+  <section aria-labelledby="b-system">
+    <h2 id="b-system">Failures around the model</h2>
+    <article id="side-door">
+      <h3>A safety check with a side door</h3>
+      <p>Posts had to pass a check before they went out. News cards used a different path and skipped it.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>The check was a step in one flow. Nothing made the other flow use it.</dd></div><div class="b"><dt>Change</dt><dd>One guarded client is now the only way to publish. A test reads the code and fails the build if anything goes around it.</dd></div></dl>
+      <p class="src">VirtuAI, <a href="https://github.com/ayhan-gurbangeldiyev/virtuai/blob/main/hype_crew/tests/test_postiz_choke_point.py"><code>test_postiz_choke_point.py</code></a></p>
+    </article>
+    <article id="drift">
+      <h3>The model was good until the sensors moved</h3>
+      <p>With simulated sensor drift, the model flagged 32% of machines. Only 2% failed. ROC-AUC fell from 0.95 in the first batch to 0.74 in the last.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>The model learned from sensor values that no longer matched the new ones.</dd></div><div class="b"><dt>Change</dt><dd>None yet. The pipeline measures the drift in every batch. It does not retrain the model.</dd></div></dl>
+      <p class="src">Predictive maintenance, <a href="https://github.com/ayhan-gurbangeldiyev/mlflow-predictive-maintenance/blob/main/reports/monitoring_metrics.csv"><code>monitoring_metrics.csv</code></a></p>
+    </article>
+    <article id="non-blocking">
+      <h3>The model could keep talking before the action finished</h3>
+      <p>In the live API I use for OpenRustDive, tools do not block by default. The model could say it was done while the action was still waiting for approval.</p>
+      <dl><div class="r"><dt>Cause</dt><dd>The API default suits quick lookups. It does not suit clicks on someone’s Mac.</dd></div><div class="b"><dt>Change</dt><dd>The draft loop declares every tool as blocking. It is still under review and has not run in a release.</dd></div></dl>
+      <p class="src">OpenRustDive, <a href="https://github.com/ayhan-gurbangeldiyev/openrustdive/pull/14">pull request 14</a></p>
+    </article>
+  </section>
+  <p class="broke-end">ClinicalBridge and VirtuAI were each built by a team of three. The ClinicalBridge patients are simulated, and its scores come from five cases. This page was drafted with AI assistance from the projects’ own logs and code.</p>
+</div>
