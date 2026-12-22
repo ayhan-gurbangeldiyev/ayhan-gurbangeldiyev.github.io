@@ -19,7 +19,7 @@ seo:
       <h3>The agent copied the answer from its input</h3>
       <p>An alert arrived with the device’s own label, URGENT. Our triage agent repeated it. The case was a harmless glucose spike, so it raised a false alarm.</p>
       <dl><div class="r"><dt>Cause</dt><dd>The prompt never said the label was only the device’s opinion.</dd></div><div class="b"><dt>Change</dt><dd>The prompt now tells the agent to judge urgency again. It can move the label up or down. Triage went from 4 of 5 cases to 5 of 5.</dd></div></dl>
-      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-001</a></p>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-001</a>. <a href="{{ '/writing/our-agent-believed-the-machine/' | relative_url }}">Read the full story</a></p>
     </article>
     <article id="self-report">
       <h3>It believed what the patient said</h3>
@@ -42,7 +42,7 @@ seo:
       <p>A simulated heart patient was only 1.7 kg above her limit, so the agent called it routine. She had been gaining weight for two weeks.</p>
       <figure class="sheet">{% include draw/shapes.html %}<figcaption>Simulated readings from <a href="https://github.com/ayhan-gurbangeldiyev/clinicalbridge/tree/main/data/rpm"><code>data/rpm</code></a>, 14 days each</figcaption></figure>
       <dl><div class="r"><dt>Cause</dt><dd>We had only shown the agent the last reading.</dd></div><div class="b"><dt>Change</dt><dd>A new tool summarises the recent readings, and a steady climb now counts as urgent. Triage on a small model went from 80% to 100% of five cases.</dd></div></dl>
-      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-004</a></p>
+      <p class="src">ClinicalBridge, <a href="{{ cb }}">failure log FA-004</a>. <a href="{{ '/writing/our-agent-believed-the-machine/' | relative_url }}">Read the full story</a></p>
     </article>
     <article id="more-detail">
       <h3>Asking for more detail made it worse</h3>
