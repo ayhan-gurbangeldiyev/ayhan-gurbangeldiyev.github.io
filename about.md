@@ -1,5 +1,5 @@
 ---
-title: About this publication
+title: About Ayhan
 permalink: /about/
 description: "Independent writing by Ayhan Gurbangeldiyev on reliable and observable AI systems in practice."
 seo:

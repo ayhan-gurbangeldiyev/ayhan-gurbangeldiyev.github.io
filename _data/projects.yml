@@ -1,5 +1,7 @@
 - id: openrustdive
   name: OpenRustDive
+  lead: true
+  stack: "Rust, Gemini Live, ScreenCaptureKit"
   summary: An open-source voice and screen agent for Apple Silicon Macs, written in Rust.
   role: Open source. I founded it and maintain it. Early stage, no release yet, so this is the planned flow.
   live: /openrustdive/
@@ -7,11 +9,26 @@
   flow:
     - {label: Listen, note: a spoken request, brand: rust}
     - {label: See, note: read the screen, brand: rust}
-    - {label: Ask, note: approval before it acts, brand: , gate: true}
+    - {label: Ask, note: approval before it acts, brand: rust, gate: true}
     - {label: Act, note: one step at a time, brand: rust}
   base: {label: "Native Mac app, built in Rust", brand: rust}
+- id: clinicalbridge
+  name: ClinicalBridge
+  lead: true
+  stack: "LangGraph, RAG with ChromaDB, Pydantic, Langfuse"
+  summary: Four agents turn a patient-monitoring alert into one brief that cites its evidence.
+  role: Team of three. Simulated patients only, never for clinical use.
+  live: /clinicalbridge/
+  code: https://github.com/ayhan-gurbangeldiyev/clinicalbridge
+  flow:
+    - {label: Triage, note: "how urgent is it?", brand: langgraph, gate: true}
+    - {label: Health record, note: retrieval from ChromaDB, brand: langchain, parallel: {label: Patient history, note: in their own words, brand: langchain}}
+    - {label: Synthesis, note: one cited brief, brand: pydantic}
+  base: {label: "Critical alerts skip synthesis and go straight to a clinician", brand: langgraph}
 - id: virtuai
   name: VirtuAI
+  lead: true
+  stack: "CrewAI, LangGraph, FastAPI, React, pgvector, MCP"
   summary: Agents that spot a trend, plan the content, draft it and hand a person something worth reviewing.
   role: Team of three. I designed the service architecture and built the agent orchestration.
   live: /virtuai/
@@ -25,19 +42,10 @@
     - {label: Checks, note: "persona, duplicates, sources", brand: langgraph, gate: true}
     - {label: Review, note: a person decides, brand: react}
   base: {label: "Style examples and account memory in PostgreSQL with pgvector", brand: supabase}
-- id: clinicalbridge
-  name: ClinicalBridge
-  summary: Four agents turn a patient-monitoring alert into one brief that cites its evidence.
-  role: Team of three. Simulated patients only, never for clinical use.
-  live: /clinicalbridge/
-  code: https://github.com/ayhan-gurbangeldiyev/clinicalbridge
-  flow:
-    - {label: Triage, note: "how urgent is it?", brand: langgraph, gate: true}
-    - {label: Health record, note: retrieval from ChromaDB, brand: langchain, parallel: {label: Patient history, note: in their own words, brand: langchain}}
-    - {label: Synthesis, note: one cited brief, brand: pydantic}
-  base: {label: "Critical alerts skip synthesis and go straight to a clinician", brand: langgraph}
 - id: predictive-maintenance
   name: Predictive maintenance
+  lead: true
+  stack: "MLflow, Optuna, Airflow, Azure ML, scikit-learn"
   summary: A model that predicts machine failure, and the pipeline that notices when it stops being right.
   role: Term project. ROC-AUC falls from 0.95 to 0.74 as simulated drift grows, which is the signal to retrain.
   live: /predictive-maintenance/

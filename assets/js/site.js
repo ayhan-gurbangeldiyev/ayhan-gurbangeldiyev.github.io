@@ -88,4 +88,18 @@
     });
     select(0);
   }
+
+  const loop = document.getElementById('loop');
+  if (loop) {
+    const say = document.getElementById('ask-text'), yes = document.getElementById('ask-yes'), no = document.getElementById('ask-no');
+    const first = say.innerHTML;
+    const set = state => {
+      loop.dataset.state = state;
+      say.innerHTML = state === 'yes' ? '<b>Safari opened.</b> The model saw a fresh frame and can go on.' : state === 'no' ? '<b>Nothing happened.</b> The model was told no.' : first;
+      no.hidden = state !== ''; yes.textContent = state ? 'Ask again' : 'Approve';
+    };
+    yes.addEventListener('click', () => set(loop.dataset.state ? '' : 'yes'));
+    no.addEventListener('click', () => { set('no'); yes.focus({ preventScroll: true }); });
+    set('');
+  }
 })();

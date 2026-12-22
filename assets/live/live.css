@@ -1,11 +1,17 @@
 /* Shared by the project pages. Each page sets its own palette. */
-@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Architects Daughter"; src: url("../fonts/architects-daughter.woff2") format("woff2"); font-display: swap; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 "DM Sans", Arial, sans-serif; letter-spacing: -.01em; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Figtree", Arial, sans-serif; letter-spacing: -.01em; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 400 !important; }
 h1, h2, h3 { line-height: 1.1; font-weight: 620; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.012em; }
 h3 { font-size: 1.15rem; letter-spacing: -.02em; }
 a { color: inherit; text-underline-offset: 4px; }
 button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
@@ -21,7 +27,7 @@ svg { display: block; }
 .bar nav a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 .bar nav a:hover { text-decoration: underline; }
 .hero { text-align: center; padding: clamp(40px, 6vw, 76px) 0 0; }
-.hero h1 { font-size: clamp(3rem, 8.2vw, 6.6rem); line-height: 1; letter-spacing: -.04em; }
+.hero h1 { font-size: clamp(2.8rem, 7.4vw, 5.8rem); line-height: 1.02; letter-spacing: -.02em; }
 .hero h1 span { display: block; }
 .hero > .wrap > p { font-size: clamp(1.12rem, 1.9vw, 1.45rem); line-height: 1.4; max-width: 38ch; margin: 24px auto 0; color: var(--soft); letter-spacing: -.02em; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
@@ -61,3 +67,26 @@ footer nav a:hover { text-decoration: underline; }
 .more span { display: block; color: var(--soft); font-size: .98rem; line-height: 1.4; }
 @media (max-width: 900px) { .more ul { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .more ul { grid-template-columns: 1fr; } }
+
+/* Drawings: always on light paper, whatever the page colour */
+:root { --sheet: #fbfcfe; --rule: #dfe7f1; --pen: #1d2733; --red: #c8281e; --pen-blue: #1f55c4; --hl: #ffe45c; --hand: "Architects Daughter", "Comic Sans MS", cursive; --mono: "JetBrains Mono", Consolas, monospace; --sans: "Figtree", Arial, sans-serif; }
+.sheet.notebook { margin: 0; background-color: var(--sheet); border: 1px solid var(--rule); background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 22px 22px; padding: 26px 26px 0; }
+.sheet.notebook figcaption { margin: 20px -26px 0; padding: 11px 26px; background: var(--bg); border-top: 1px solid var(--rule); font: 400 .875rem/1.5 var(--sans); color: var(--muted); }
+.sheet.notebook figcaption a { color: var(--ink); }
+.sheet.notebook code { font: .84rem/1.5 var(--mono); background: none; padding: 0; overflow-wrap: anywhere; }
+.drawing { width: 100%; height: auto; overflow: visible; }
+.drawing.tall { display: none; }
+.drawing path { stroke-linecap: round; stroke-linejoin: round; }
+.drawing .ink { stroke: var(--pen); } .drawing .red { stroke: var(--red); } .drawing .blue { stroke: var(--pen-blue); }
+.drawing .hl { stroke: var(--hl); stroke-linecap: butt; } .drawing .grid { stroke: var(--rule); stroke-width: 2; } .drawing .hatch { stroke: var(--red); stroke-width: 1.1; opacity: .5; fill: none; } .drawing .limit { stroke: var(--pen); stroke-width: 1.5; stroke-dasharray: 7 7; }
+.drawing text { font-family: var(--hand); fill: var(--pen); } .drawing .t { font-size: 18px; } .drawing .s { font-size: 14.5px; } .drawing .n { font-size: 16.5px; }
+.drawing .red-t { fill: var(--red); } .drawing .blue-t { fill: var(--pen-blue); }
+.drawing .n { paint-order: stroke; stroke: var(--sheet); stroke-width: 5px; }
+.sheet.notebook { margin-top: 28px; color: var(--pen); border-radius: 0; } .sheet.notebook figcaption { background: #fff; color: #465461; } .sheet.notebook figcaption a { color: var(--pen); }
+.pens { display: inline-flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; padding: 8px 14px; background: var(--sheet); color: var(--pen); font: 1.12rem/1.5 var(--hand); }
+.pen-red { color: var(--red); } .pen-blue { color: var(--pen-blue); } .pen-hl { background: var(--hl); padding: 0 6px; }
+.glance { padding-top: clamp(56px, 8vw, 96px); }
+.glance dl { margin-top: 24px; border-top: 1px solid var(--line); }
+.glance dl > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 32px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.glance dt { font-weight: 600; } .glance dd { font: 400 1.125rem/1.5 "Source Serif 4", Georgia, serif; max-width: 62ch; }
+@media (max-width: 760px) { .drawing.wide { display: none; } .drawing.tall { display: block; max-width: 420px; margin-inline: auto; } .sheet.notebook { padding: 20px 14px 0; } .sheet.notebook figcaption { margin-inline: -14px; padding-inline: 14px; } .glance dl > div { grid-template-columns: 1fr; } }
