@@ -62,4 +62,30 @@
       status.textContent = count ? count + (count === 1 ? ' note found.' : ' notes found.') : 'No notes match. Try another title or topic.';
     });
   }
+
+  const tabList = document.querySelector('.system-tabs');
+  if (tabList) {
+    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const select = (index, focus) => tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+      if (on && focus) { tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    });
+    document.querySelector('.systems').classList.remove('no-tabs');
+    tabList.hidden = false;
+    panels.forEach(panel => { panel.setAttribute('role', 'tabpanel'); });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', event => {
+        const move = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (move === undefined) return;
+        event.preventDefault();
+        select((move + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0);
+  }
 })();

@@ -20,3 +20,7 @@ Copyright © 2026 Ayhan Gurbangeldiyev. All rights reserved. This original-art s
 ## Interface icon attribution
 
 The six interface icons in `_includes/icon.html` (`house`, `github`, `linkedin`, `globe2`, `envelope`, `rss`) are from [Bootstrap Icons v1.13.2](https://github.com/twbs/icons/releases/tag/v1.13.2), licensed under MIT by The Bootstrap Authors. The unmodified license is distributed at `assets/icons/LICENSE.txt`. Only their SVG paths are embedded, with local styling, decorative accessibility attributes, and adjacent visible link labels. No icon font, remote favicon service, Bootstrap CSS/JS or package runtime is loaded. Brand marks identify the linked destinations and do not imply endorsement.
+
+## Added December 2026
+
+Technology logos in `_includes/brand.html` and on the project pages come from [Simple Icons](https://simpleicons.org/) (CC0-1.0). X, Medium, Substack and YouTube interface icons come from Bootstrap Icons (MIT). Trademarks belong to their owners and are used only to identify the tools and profiles. DM Sans is distributed under the SIL Open Font License; see `assets/licenses/dm-sans.txt`. The portrait belongs to Ayhan Gurbangeldiyev.

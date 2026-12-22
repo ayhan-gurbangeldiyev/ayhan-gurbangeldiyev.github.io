@@ -1,0 +1,62 @@
+- id: virtuai
+  name: VirtuAI
+  summary: Agents that spot a trend, plan the content, draft it and hand a person something worth reviewing.
+  role: Team of three. I designed the service architecture and built the agent orchestration.
+  live: /virtuai/
+  code: https://github.com/ayhan-gurbangeldiyev/virtuai
+  more: https://ayhangurbangeldiyev.com/work/virtuai
+  more_label: Case study
+  flow:
+    - {label: TrendScout, note: picks one trend, brand: crewai}
+    - {label: Planner, note: writes the brief, brand: crewai}
+    - {label: Draft, note: text and optional visuals, brand: python}
+    - {label: Checks, note: "persona, duplicates, sources", brand: langgraph, gate: true}
+    - {label: Review, note: a person decides, brand: react}
+  base: {label: "Style examples and account memory in PostgreSQL with pgvector", brand: supabase}
+- id: clinicalbridge
+  name: ClinicalBridge
+  summary: Four agents turn a patient-monitoring alert into one brief that cites its evidence.
+  role: Team of three. Simulated patients only, never for clinical use.
+  live: /clinicalbridge/
+  code: https://github.com/ayhan-gurbangeldiyev/clinicalbridge
+  flow:
+    - {label: Triage, note: how urgent is it?, brand: langgraph, gate: true}
+    - {label: Health record, note: retrieval from ChromaDB, brand: langchain, parallel: {label: Patient history, note: in their own words, brand: langchain}}
+    - {label: Synthesis, note: one cited brief, brand: pydantic}
+  base: {label: "Critical alerts skip synthesis and go straight to a clinician", brand: langgraph}
+- id: predictive-maintenance
+  name: Predictive maintenance
+  summary: A model that predicts machine failure, and the pipeline that notices when it stops being right.
+  role: Term project. ROC-AUC falls from 0.95 to 0.74 as simulated drift grows, which is the signal to retrain.
+  code: https://github.com/ayhan-gurbangeldiyev/mlflow-predictive-maintenance
+  flow:
+    - {label: Train, note: compare three models, brand: scikitlearn}
+    - {label: Tune, note: search with Optuna, brand: optuna}
+    - {label: Register, note: versioned model, brand: mlflow}
+    - {label: Serve, note: Azure ML endpoint, brand: python}
+    - {label: Watch drift, note: retrain signal, brand: mlflow, gate: true}
+  base: {label: "Airflow runs the steps in order", brand: apacheairflow}
+- id: parkinsonai
+  name: ParkinsonAI
+  summary: A screening prototype that takes a PyTorch model out of the notebook and into a usable app.
+  role: Team of four. Jury Special Award among 128 teams. Educational, not clinically validated.
+  more: https://ayhangurbangeldiyev.com/work/parkinsonai
+  more_label: Case study
+  flow:
+    - {label: Web app, note: JavaScript interface, brand: }
+    - {label: API, note: FastAPI backend, brand: fastapi}
+    - {label: Inference, note: PyTorch in real time, brand: pytorch}
+    - {label: Result, note: "not a diagnosis", brand: , gate: true}
+  base: {label: "Packaged with Docker and delivered through CI/CD", brand: docker}
+- id: openrustdive
+  name: OpenRustDive
+  summary: An open-source voice and screen agent for Apple Silicon Macs, written in Rust.
+  role: Early stage, no release yet. Planned flow shown here.
+  live: /openrustdive/
+  code: https://github.com/ayhan-gurbangeldiyev/openrustdive
+  flow:
+    - {label: Listen, note: a spoken request, brand: rust}
+    - {label: See, note: read the screen, brand: rust}
+    - {label: Ask, note: approval before it acts, brand: , gate: true}
+    - {label: Act, note: one step at a time, brand: rust}
+  base: {label: "Runs on the Mac, built in Rust", brand: rust}

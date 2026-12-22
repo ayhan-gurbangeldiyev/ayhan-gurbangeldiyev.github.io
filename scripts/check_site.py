@@ -11,6 +11,9 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
+# Standalone project pages keep their own header and have no feed.
+LIVE_PAGES = ('clinicalbridge', 'virtuai')
+
 
 class Document(HTMLParser):
     def __init__(self, source):
@@ -74,6 +77,7 @@ def main():
         documents[file], routes[file] = doc, url
         title = ''.join(doc.titles).strip()
         titles.append(title)
+        live_page = rel.split('/')[0] in LIVE_PAGES
         check(bool(title), f'{rel}: missing title')
         check(len(doc.find('h1')) == 1, f'{rel}: expected one h1')
         check(len(doc.ids) == len(set(doc.ids)), f'{rel}: duplicate IDs')
@@ -82,15 +86,16 @@ def main():
         check(bool(doc.find('a', href='#main')), f'{rel}: missing skip link')
         check(bool(doc.find('meta', name='viewport')), f'{rel}: missing viewport')
         check(bool(doc.find('meta', property='og:locale', content='en_US')), f'{rel}: missing Open Graph locale')
-        check(bool(doc.find('a', **{'class': 'home-link', 'href': base + '/'})), f'{rel}: missing Home control')
-        masthead = re.search(r'<div class="masthead">(.*?)</div>', file.read_text(), re.S)
-        check(masthead is not None and not Document(masthead.group(1)).find('span', **{'class': 'identity-mark'}), f'{rel}: old AG masthead still present')
-        header_links = re.search(r'<nav class="header-links"[^>]*>(.*?)</nav>', file.read_text(), re.S)
-        check(header_links is not None, f'{rel}: missing author/contact links')
-        if header_links:
-            links_doc = Document(header_links.group(1))
-            check(len(links_doc.find('a')) == 5, f'{rel}: incorrect author/contact links')
-            check(len(links_doc.find('svg', **{'aria-hidden': 'true'})) == 5, f'{rel}: missing decorative link icons')
+        if not live_page:
+            check(bool(doc.find('a', **{'class': 'home-link', 'href': base + '/'})), f'{rel}: missing Home control')
+            masthead = re.search(r'<div class="masthead">(.*?)</div>', file.read_text(), re.S)
+            check(masthead is not None and not Document(masthead.group(1)).find('span', **{'class': 'identity-mark'}), f'{rel}: old AG masthead still present')
+            header_links = re.search(r'<nav class="header-links"[^>]*>(.*?)</nav>', file.read_text(), re.S)
+            check(header_links is not None, f'{rel}: missing author/contact links')
+            if header_links:
+                links_doc = Document(header_links.group(1))
+                check(len(links_doc.find('a')) == 5, f'{rel}: incorrect author/contact links')
+                check(len(links_doc.find('svg', **{'aria-hidden': 'true'})) == 5, f'{rel}: missing decorative link icons')
         check(bool(doc.find('link', rel='icon', type='image/png', sizes='96x96')), f'{rel}: missing PNG favicon')
         descriptions = doc.find('meta', name='description')
         check(len(descriptions) == 1 and bool(descriptions[0].get('content')), f'{rel}: invalid description')
@@ -99,7 +104,7 @@ def main():
         for prop in ('og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt'):
             check(len(doc.find('meta', property=prop)) == 1, f'{rel}: missing/duplicate {prop}')
         autodiscovery = doc.find('link', type='application/atom+xml')
-        check(len(autodiscovery) == 1 and autodiscovery[0].get('href') == origin + base + '/feed.xml', f'{rel}: feed autodiscovery mismatch')
+        check(live_page or len(autodiscovery) == 1 and autodiscovery[0].get('href') == origin + base + '/feed.xml', f'{rel}: feed autodiscovery mismatch')
         for attrs in doc.find('img'):
             check('alt' in attrs, f'{rel}: missing image alt')
             check(bool(attrs.get('width')) and bool(attrs.get('height')), f'{rel}: missing image dimensions')

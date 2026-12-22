@@ -19,6 +19,9 @@ portfolio_url: "https://ayhangurbangeldiyev.com/"
 linkedin_url: "https://www.linkedin.com/in/ayhan-gurbangeldiyev/"
 github_url: "https://github.com/ayhan-gurbangeldiyev"
 youtube_url: "https://www.youtube.com/@ayhangurbangeldiyev"
+x_url: "https://x.com/ayhangurbangldv"
+medium_url: "https://ayhangurbangeldiyev.medium.com/"
+substack_url: "https://ayhangurbangeldiyev.substack.com/"
 markdown: kramdown
 highlighter: rouge
 kramdown:
@@ -36,6 +39,9 @@ social:
     - "https://www.linkedin.com/in/ayhan-gurbangeldiyev/"
     - "https://ayhangurbangeldiyev.com/"
     - "https://www.youtube.com/@ayhangurbangeldiyev"
+    - "https://x.com/ayhangurbangldv"
+    - "https://ayhangurbangeldiyev.medium.com/"
+    - "https://ayhangurbangeldiyev.substack.com/"
 defaults:
   - scope:
       path: ""
