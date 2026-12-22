@@ -21,6 +21,7 @@ github_url: "https://github.com/ayhan-gurbangeldiyev"
 youtube_url: "https://www.youtube.com/@ayhangurbangeldiyev"
 x_url: "https://x.com/ayhangurbangldv"
 medium_url: "https://ayhangurbangeldiyev.medium.com/"
+bluesky_url: "https://bsky.app/profile/ayhangurbangeldiyev.com"
 substack_url: "https://ayhangurbangeldiyev.substack.com/"
 markdown: kramdown
 highlighter: rouge
@@ -42,6 +43,7 @@ social:
     - "https://x.com/ayhangurbangldv"
     - "https://ayhangurbangeldiyev.medium.com/"
     - "https://ayhangurbangeldiyev.substack.com/"
+    - "https://bsky.app/profile/ayhangurbangeldiyev.com"
 defaults:
   - scope:
       path: ""

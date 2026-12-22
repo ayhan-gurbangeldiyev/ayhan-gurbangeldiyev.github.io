@@ -1,8 +1,9 @@
 # Engineering Notes
 
-Independent technical writing by Ayhan Gurbangeldiyev on reliable and observable AI systems in practice.
+The site of Ayhan Gurbangeldiyev, Applied AI Engineer: project pages with their architecture, and technical writing on reliable AI systems.
 
 - Publication: <https://ayhan-gurbangeldiyev.github.io/>
+- Project pages: [OpenRustDive](https://ayhan-gurbangeldiyev.github.io/openrustdive/), [VirtuAI](https://ayhan-gurbangeldiyev.github.io/virtuai/), [ClinicalBridge](https://ayhan-gurbangeldiyev.github.io/clinicalbridge/), [Predictive maintenance](https://ayhan-gurbangeldiyev.github.io/predictive-maintenance/), [ParkinsonAI](https://ayhan-gurbangeldiyev.github.io/parkinsonai/)
 - Portfolio: <https://ayhangurbangeldiyev.com/>
 - Feed: <https://ayhan-gurbangeldiyev.github.io/feed.xml>
 

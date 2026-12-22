@@ -62,3 +62,15 @@
     - {label: Inference, note: PyTorch in real time, brand: pytorch}
     - {label: Result, note: "not a diagnosis", brand: , gate: true}
   base: {label: "Packaged with Docker and delivered through CI/CD", brand: docker}
+- id: livestock
+  name: Livestock monitoring
+  summary: Computer vision that finds, counts and tracks animals in live video on a small edge device.
+  role: TÜBİTAK 2209-A university research project. I led the system design. No field-test results are published.
+  more: https://ayhangurbangeldiyev.com/work/edge-ai-livestock-monitoring
+  more_label: Case study
+  flow:
+    - {label: Live video, note: read with OpenCV, brand: python}
+    - {label: Detect, note: YOLOv8 finds each animal, brand: }
+    - {label: Segment, note: SAM2 outlines it, brand: }
+    - {label: Count and track, note: follows movement, brand: python}
+  base: {label: "Runs on an NVIDIA Jetson Nano with Linux", brand: }

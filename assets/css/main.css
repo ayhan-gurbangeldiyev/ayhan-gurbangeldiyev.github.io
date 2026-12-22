@@ -382,3 +382,11 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus-visibl
   .prose a { color: black; text-decoration: underline; }
   .technical-figure { break-inside: avoid; }
 }
+
+.channels { margin-top: 56px; }
+.channels ul { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line, currentColor); }
+.channels li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line, currentColor); }
+.channels li a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; }
+.channels li p, .channels-note { margin: 0; }
+.channels-note { margin-top: 14px; font-size: .95rem; }
+@media (max-width: 600px) { .channels li { grid-template-columns: 1fr; gap: 0; padding-bottom: 12px; } }
