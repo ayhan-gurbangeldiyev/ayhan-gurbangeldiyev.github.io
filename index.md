@@ -1,7 +1,7 @@
 ---
 layout: home
-title: "Engineering Notes by Ayhan Gurbangeldiyev"
+title: "Ayhan Gurbangeldiyev | LLM agents, RAG and MLOps"
 seo:
-  name: "Engineering Notes by Ayhan Gurbangeldiyev"
-description: "Engineering Notes by Ayhan Gurbangeldiyev. An Applied AI Engineer’s notes on agents, retrieval, evaluation, and the engineering decisions behind reliable AI systems."
+  name: "Ayhan Gurbangeldiyev"
+description: "Ayhan Gurbangeldiyev builds LLM agents, RAG systems and MLOps pipelines. See how OpenRustDive, ClinicalBridge and VirtuAI work, with their architecture and test results."
 ---

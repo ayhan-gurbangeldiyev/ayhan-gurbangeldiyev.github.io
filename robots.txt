@@ -6,3 +6,4 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/openrustdive/sitemap.xml' | absolute_url }}

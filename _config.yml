@@ -1,8 +1,9 @@
-title: "Engineering Notes by Ayhan Gurbangeldiyev"
+title: "Ayhan Gurbangeldiyev"
+home_title: "Ayhan Gurbangeldiyev | LLM agents, RAG and MLOps"
 tagline: Engineering Notes
-short_title: Engineering Notes
+short_title: Ayhan Gurbangeldiyev
 author: Ayhan Gurbangeldiyev
-description: "Engineering Notes by Ayhan Gurbangeldiyev on AI agents, retrieval, evaluation, and the engineering decisions behind reliable AI systems."
+description: "Ayhan Gurbangeldiyev builds LLM agents, RAG systems and MLOps pipelines. See how OpenRustDive, ClinicalBridge and VirtuAI work, with their architecture and test results."
 url: "https://ayhan-gurbangeldiyev.github.io"
 baseurl: ""
 lang: en

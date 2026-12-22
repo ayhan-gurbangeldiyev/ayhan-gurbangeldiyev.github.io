@@ -116,10 +116,10 @@ def main():
     home_file = root / 'index.html'
     if home_file in documents:
         home = documents[home_file]
-        check(''.join(home.titles).strip() == 'Engineering Notes by Ayhan Gurbangeldiyev', 'Homepage title mismatch')
-        check(bool(home.find('meta', property='og:site_name', content='Engineering Notes by Ayhan Gurbangeldiyev')), 'Preferred site name missing')
+        check(''.join(home.titles).strip() == 'Ayhan Gurbangeldiyev | LLM agents, RAG and MLOps', 'Homepage title mismatch')
+        check(bool(home.find('meta', property='og:site_name', content='Ayhan Gurbangeldiyev')), 'Preferred site name missing')
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', home_file.read_text(), re.S)
-        check(len(blocks) == 1 and json.loads(blocks[0]).get('name') == 'Engineering Notes by Ayhan Gurbangeldiyev', 'WebSite preferred name mismatch')
+        check(any(json.loads(b).get('@type') == 'WebSite' and json.loads(b).get('name') == 'Ayhan Gurbangeldiyev' for b in blocks), 'WebSite preferred name mismatch')
     check(bool(documents), 'No generated HTML found')
     check(len(titles) == len(set(titles)), 'Page titles are not unique')
     reference_count = 0
@@ -158,7 +158,7 @@ def main():
     ns = {'a': 'http://www.w3.org/2005/Atom'}
     feed = ET.parse(root / 'feed.xml').getroot()
     check(feed.tag == '{http://www.w3.org/2005/Atom}feed', 'Feed is not Atom')
-    check(feed.findtext('a:title', '', ns) == 'Engineering Notes by Ayhan Gurbangeldiyev', 'Feed title incorrect')
+    check(feed.findtext('a:title', '', ns) == 'Ayhan Gurbangeldiyev', 'Feed title incorrect')
     entries = feed.findall('a:entry', ns)
     check(bool(entries), 'Feed has no entries')
     entry_ids = [entry.findtext('a:id', '', ns) for entry in entries]

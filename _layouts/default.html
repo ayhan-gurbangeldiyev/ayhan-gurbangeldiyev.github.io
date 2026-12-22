@@ -7,8 +7,9 @@
     <meta name="theme-color" content="#f8f6f2" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#171419" media="(prefers-color-scheme: dark)">
     {% seo title=false %}
-    {% if page.url == '/' %}<title>{{ site.title | escape }}</title>{% else %}<title>{{ page.title | default: site.title | strip_html | escape }} | {{ site.short_title | escape }}</title>{% endif %}
+    {% if page.url == '/' %}<title>{{ site.home_title | escape }}</title>{% else %}<title>{{ page.title | default: site.title | strip_html | escape }} | {{ site.short_title | escape }}</title>{% endif %}
     {% if page.noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+    {% if page.url == '/' or page.url == '/about/' %}{% include person.html %}{% endif %}
     {% feed_meta %}
     {% assign asset_version = site.time | date: '%s' %}
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48 96x96">

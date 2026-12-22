@@ -53,3 +53,11 @@ footer nav a:hover { text-decoration: underline; }
   .bar nav .wide { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.more { padding-top: clamp(64px, 9vw, 110px); }
+.more h2 { font-size: 1.5rem; }
+.more ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; border-top: 1px solid var(--line); padding-top: 22px; }
+.more a { font-weight: 650; font-size: 1.1rem; display: inline-block; padding: 8px 0 4px; }
+.more span { display: block; color: var(--soft); font-size: .98rem; line-height: 1.4; }
+@media (max-width: 900px) { .more ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .more ul { grid-template-columns: 1fr; } }
