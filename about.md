@@ -8,7 +8,7 @@ seo:
 
 ## Hi, I’m Ayhan.
 
-I’m an AI engineer working on AI agents, retrieval systems, and production software. My work spans model training, APIs, deployment, evaluation, and human review.
+I’m an AI engineer working on AI agents, retrieval systems, and production software. My work spans model training, APIs, deployment, evaluation, and human review. I’m also the founder and lead maintainer of [OpenRustDive]({{ '/openrustdive/' | relative_url }}), an open-source agent for Apple Silicon Macs written in Rust.
 
 Engineering Notes is a place to think carefully about the systems around the model: the architecture, the tools, the evidence, and the failure modes. The central question is simple: **what makes an AI system worth trusting in practice?**
 

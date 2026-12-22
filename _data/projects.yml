@@ -1,3 +1,15 @@
+- id: openrustdive
+  name: OpenRustDive
+  summary: An open-source voice and screen agent for Apple Silicon Macs, written in Rust.
+  role: Open source. I founded it and maintain it. Early stage, no release yet, so this is the planned flow.
+  live: /openrustdive/
+  code: https://github.com/ayhan-gurbangeldiyev/openrustdive
+  flow:
+    - {label: Listen, note: a spoken request, brand: rust}
+    - {label: See, note: read the screen, brand: rust}
+    - {label: Ask, note: approval before it acts, brand: , gate: true}
+    - {label: Act, note: one step at a time, brand: rust}
+  base: {label: "Native Mac app, built in Rust", brand: rust}
 - id: virtuai
   name: VirtuAI
   summary: Agents that spot a trend, plan the content, draft it and hand a person something worth reviewing.
@@ -20,7 +32,7 @@
   live: /clinicalbridge/
   code: https://github.com/ayhan-gurbangeldiyev/clinicalbridge
   flow:
-    - {label: Triage, note: how urgent is it?, brand: langgraph, gate: true}
+    - {label: Triage, note: "how urgent is it?", brand: langgraph, gate: true}
     - {label: Health record, note: retrieval from ChromaDB, brand: langchain, parallel: {label: Patient history, note: in their own words, brand: langchain}}
     - {label: Synthesis, note: one cited brief, brand: pydantic}
   base: {label: "Critical alerts skip synthesis and go straight to a clinician", brand: langgraph}
@@ -50,15 +62,3 @@
     - {label: Inference, note: PyTorch in real time, brand: pytorch}
     - {label: Result, note: "not a diagnosis", brand: , gate: true}
   base: {label: "Packaged with Docker and delivered through CI/CD", brand: docker}
-- id: openrustdive
-  name: OpenRustDive
-  summary: An open-source voice and screen agent for Apple Silicon Macs, written in Rust.
-  role: Early stage, no release yet. Planned flow shown here.
-  live: /openrustdive/
-  code: https://github.com/ayhan-gurbangeldiyev/openrustdive
-  flow:
-    - {label: Listen, note: a spoken request, brand: rust}
-    - {label: See, note: read the screen, brand: rust}
-    - {label: Ask, note: approval before it acts, brand: , gate: true}
-    - {label: Act, note: one step at a time, brand: rust}
-  base: {label: "Runs on the Mac, built in Rust", brand: rust}
